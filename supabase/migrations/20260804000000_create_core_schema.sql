@@ -1,0 +1,109 @@
+-- Applied directly to the Edubase Supabase project (id: ztpuknaghrgchcekodfj)
+-- via Supabase MCP. This file mirrors that schema for version control.
+
+create table countries (
+  id uuid primary key default gen_random_uuid(),
+  slug text unique not null,
+  name text not null,
+  flag_emoji text,
+  region text,
+  currency_code text,
+  launch_phase int not null default 1,
+  is_live boolean not null default false,
+  sort_order int not null default 0,
+  created_at timestamptz not null default now()
+);
+
+create table categories (
+  id uuid primary key default gen_random_uuid(),
+  slug text unique not null,
+  name text not null,
+  description text,
+  icon text
+);
+
+create table tools (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null,
+  title text not null,
+  tagline text,
+  country_id uuid references countries(id) on delete set null,
+  category_id uuid references categories(id) on delete set null,
+  language text not null default 'en',
+  translated_from uuid references tools(id) on delete set null,
+  description_md text,
+  how_it_works_md text,
+  faq jsonb default '[]'::jsonb,
+  official_source_url text,
+  official_source_name text,
+  schema_types text[] default array['FAQPage'],
+  author_name text,
+  reviewer_name text,
+  status text not null default 'draft' check (status in ('draft','published','archived')),
+  meta_title text,
+  meta_description text,
+  last_reviewed_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (country_id, slug, language)
+);
+
+create table scholarships (
+  id uuid primary key default gen_random_uuid(),
+  slug text unique not null,
+  title text not null,
+  summary text,
+  country_id uuid references countries(id) on delete set null,
+  level text check (level in ('undergraduate','masters','phd','postdoc','any')),
+  funding_type text check (funding_type in ('full','partial','tuition_only','stipend_only')),
+  field text,
+  benefits_md text,
+  eligibility_md text,
+  eligibility_source_url text,
+  required_documents_md text,
+  application_process_md text,
+  official_apply_url text,
+  deadline date,
+  is_closed boolean not null default false,
+  language text not null default 'en',
+  status text not null default 'draft' check (status in ('draft','published','archived')),
+  last_reviewed_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table blog_posts (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null,
+  title text not null,
+  excerpt text,
+  content_md text,
+  country_id uuid references countries(id) on delete set null,
+  language text not null default 'en',
+  translated_from uuid references blog_posts(id) on delete set null,
+  author_name text,
+  reviewer_name text,
+  status text not null default 'draft' check (status in ('draft','published','archived')),
+  published_at timestamptz,
+  last_reviewed_at timestamptz,
+  created_at timestamptz not null default now(),
+  unique (slug, language)
+);
+
+create index idx_tools_country on tools(country_id);
+create index idx_tools_category on tools(category_id);
+create index idx_scholarships_country on scholarships(country_id);
+create index idx_scholarships_deadline on scholarships(deadline);
+create index idx_blog_country on blog_posts(country_id);
+
+alter table countries enable row level security;
+alter table categories enable row level security;
+alter table tools enable row level security;
+alter table scholarships enable row level security;
+alter table blog_posts enable row level security;
+
+create policy "public read countries" on countries for select using (true);
+create policy "public read categories" on categories for select using (true);
+create policy "public read published tools" on tools for select using (status = 'published');
+create policy "public read published scholarships" on scholarships for select using (status = 'published');
+create policy "public read published blog posts" on blog_posts for select using (status = 'published');
