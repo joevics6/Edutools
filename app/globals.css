@@ -4,109 +4,42 @@
 
 @layer base {
   :root {
-    /* Brand Colors - Light Mode */
-    --brand: 154 55% 32%;       /* #258055 - Primary brand */
-    --brand-dark: 162 88% 20%;  /* #065f46 - Hover states, footer */
-    --brand-light: 150 80% 90%; /* #d1fae5 - Backgrounds, highlights */
-    --accent: 25 95% 53%;        /* #f97316 - CTAs, auction tags, urgency */
+    /* Edubase brand tokens */
+    --ink: 220 46% 12%;          /* #0F1B33 — Ink Navy, headers/text */
+    --paper: 60 20% 98%;         /* #FBFBF8 — Paper, cool near-white bg */
+    --seal: 39 60% 47%;          /* #C9932C — Seal Gold, merit accents */
+    --verified: 170 78% 27%;     /* #0F7A6C — Verified Teal, links/success */
+    --rust: 15 57% 42%;          /* #B3452C — Deadline Rust, urgency only */
 
-    /* Base Colors - Light Mode */
-    --background: 0 0% 100%;    /* #ffffff */
-    --foreground: 222 39% 11%;  /* #111827 */
+    --background: var(--paper);
+    --foreground: var(--ink);
 
-    /* Card */
-    --card: 0 0% 100%;
-    --card-foreground: 222 39% 11%;
+    --card: 60 20% 98%;
+    --card-foreground: var(--ink);
 
-    /* Popover */
     --popover: 0 0% 100%;
-    --popover-foreground: 222 39% 11%;
+    --popover-foreground: var(--ink);
 
-    /* Primary */
-    --primary: 154 55% 32%;
-    --primary-foreground: 0 0% 100%;
+    --primary: var(--ink);
+    --primary-foreground: 60 20% 98%;
 
-    /* Secondary */
-    --secondary: 150 80% 90%;
-    --secondary-foreground: 162 88% 20%;
+    --secondary: 170 78% 27%;
+    --secondary-foreground: 0 0% 100%;
 
-    /* Muted */
-    --muted: 220 9% 96%;
-    --muted-foreground: 215 16% 47%; /* #6b7280 */
+    --muted: 220 14% 93%;
+    --muted-foreground: 220 12% 40%;
 
-    /* Accent */
-    --accent: 25 95% 53%;
-    --accent-foreground: 0 0% 100%;
+    --accent: var(--seal);
+    --accent-foreground: var(--ink);
 
-    /* Destructive */
-    --destructive: 0 84% 60%;
+    --destructive: var(--rust);
     --destructive-foreground: 0 0% 100%;
 
-    /* Border & Input */
-    --border: 220 9% 90%;
-    --input: 220 9% 90%;
-    --ring: 154 55% 32%;
+    --border: 220 14% 88%;
+    --input: 220 14% 88%;
+    --ring: var(--verified);
 
-    /* Charts */
-    --chart-1: 154 55% 32%;
-    --chart-2: 25 95% 53%;
-    --chart-3: 162 88% 20%;
-    --chart-4: 220 9% 46%;
-    --chart-5: 150 80% 90%;
-
-    --radius: 0.5rem;
-  }
-
-  .dark {
-    /* Brand Colors - Dark Mode */
-    --brand: 154 55% 32%;
-    --brand-dark: 162 88% 20%;
-    --brand-light: 150 80% 90%;
-    --accent: 25 95% 53%;
-
-    /* Base Colors - Dark Mode */
-    --background: 222 39% 8%;
-    --foreground: 0 0% 95%;
-
-    /* Card */
-    --card: 222 39% 10%;
-    --card-foreground: 0 0% 95%;
-
-    /* Popover */
-    --popover: 222 39% 10%;
-    --popover-foreground: 0 0% 95%;
-
-    /* Primary */
-    --primary: 154 55% 32%;
-    --primary-foreground: 0 0% 100%;
-
-    /* Secondary */
-    --secondary: 162 88% 15%;
-    --secondary-foreground: 150 80% 90%;
-
-    /* Muted */
-    --muted: 215 14% 18%;
-    --muted-foreground: 215 10% 60%;
-
-    /* Accent */
-    --accent: 25 95% 53%;
-    --accent-foreground: 0 0% 100%;
-
-    /* Destructive */
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 0% 95%;
-
-    /* Border & Input */
-    --border: 215 14% 22%;
-    --input: 215 14% 22%;
-    --ring: 154 55% 40%;
-
-    /* Charts */
-    --chart-1: 154 55% 40%;
-    --chart-2: 25 95% 53%;
-    --chart-3: 162 88% 25%;
-    --chart-4: 215 10% 55%;
-    --chart-5: 150 80% 85%;
+    --radius: 0.375rem;
   }
 }
 
@@ -116,7 +49,14 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-fraunces), Georgia, serif;
+  }
+  .font-mono, .tabular-nums-slip {
+    font-family: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
   }
 }
 
@@ -125,16 +65,35 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
   }
-
   .safe-area-pb {
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
-  .safe-area-above-nav {
-    bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  /* Result Slip signature component utilities */
+  .slip-perforation {
+    position: relative;
+  }
+  .slip-perforation::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 0;
+    border-top: 2px dashed hsl(var(--border));
+  }
+  .stamp-in {
+    animation: stamp-thud 420ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+  @keyframes stamp-thud {
+    0% { opacity: 0; transform: scale(1.35) rotate(-8deg); }
+    60% { opacity: 1; transform: scale(0.96) rotate(2deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-3deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stamp-in { animation: none; }
   }
 }

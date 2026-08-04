@@ -2,8 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { hasBottomNav } from '@/lib/bottom-nav-routes';
 
 /**
  * Compliant cookie consent banner.
@@ -29,7 +27,7 @@ declare global {
   }
 }
 
-const CONSENT_KEY = 'naira_autos_cookie_consent';
+const CONSENT_KEY = 'edubase_cookie_consent';
 const CONSENT_VERSION = '1'; // bump this if you change cookie/consent practices
 
 type ConsentValue = 'accepted' | 'rejected';
@@ -83,8 +81,6 @@ function updateGoogleConsent(value: ConsentValue) {
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
-  const pathname = usePathname();
-  const stackAboveNav = hasBottomNav(pathname);
 
   useEffect(() => {
     const stored = readStoredConsent();
@@ -110,15 +106,13 @@ export function CookieBanner() {
     <div
       role="dialog"
       aria-label="Cookie consent"
-      className={`fixed left-0 right-0 z-40 bg-[#080C10] border-t border-white/10 px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-3 transition-[bottom] ${
-        stackAboveNav ? 'safe-area-above-nav' : 'bottom-0 safe-area-pb'
-      }`}
+      className="fixed left-0 right-0 bottom-0 safe-area-pb z-40 bg-[hsl(var(--ink))] border-t border-white/10 px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-3"
     >
-      <p className="text-[11px] sm:text-xs text-white/60 flex-1 truncate sm:whitespace-normal">
+      <p className="text-[11px] sm:text-xs text-[hsl(var(--paper))]/60 flex-1 truncate sm:whitespace-normal">
         We use cookies for analytics and ads.{' '}
         <Link
           href="/privacy"
-          className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300 transition-colors"
+          className="text-[hsl(var(--verified))] underline underline-offset-2 hover:opacity-80 transition-opacity"
         >
           Learn more
         </Link>
@@ -126,13 +120,13 @@ export function CookieBanner() {
       <div className="flex gap-1.5 sm:gap-2 shrink-0">
         <button
           onClick={() => handleChoice('rejected')}
-          className="bg-white/10 hover:bg-white/20 transition-colors text-white text-xs font-semibold px-3 py-1.5 sm:px-5 sm:py-2 rounded-md min-h-[36px] sm:min-h-0"
+          className="bg-white/10 hover:bg-white/20 transition-colors text-[hsl(var(--paper))] text-xs font-semibold px-3 py-1.5 sm:px-5 sm:py-2 rounded-sm min-h-[36px] sm:min-h-0"
         >
           Reject
         </button>
         <button
           onClick={() => handleChoice('accepted')}
-          className="bg-emerald-600 hover:bg-emerald-500 transition-colors text-white text-xs font-semibold px-3 py-1.5 sm:px-5 sm:py-2 rounded-md min-h-[36px] sm:min-h-0"
+          className="bg-[hsl(var(--seal))] hover:opacity-90 transition-opacity text-[hsl(var(--ink))] text-xs font-semibold px-3 py-1.5 sm:px-5 sm:py-2 rounded-sm min-h-[36px] sm:min-h-0"
         >
           Accept
         </button>

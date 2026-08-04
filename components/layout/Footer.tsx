@@ -1,40 +1,73 @@
-'use client';
-
-import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 
-// Footer is hidden only on screens where the bottom navigation menu shows
-const HIDE_ON_PATHS = ['/', '/tools', '/vehicles', '/tools/glossary', '/blog'];
+const columns = [
+  {
+    heading: 'Tools',
+    links: [
+      { label: 'GPA & Grade Calculators', href: '/tools/category/gpa-calculator' },
+      { label: 'Exam Practice', href: '/tools/category/exam-practice' },
+      { label: 'Loans & Funding', href: '/tools/category/loans-funding' },
+      { label: 'All tools', href: '/tools' },
+    ],
+  },
+  {
+    heading: 'Scholarships',
+    links: [
+      { label: 'Browse scholarships', href: '/scholarships' },
+      { label: 'Fully funded', href: '/scholarships?funding=full' },
+      { label: 'Masters', href: '/scholarships?level=masters' },
+    ],
+  },
+  {
+    heading: 'Company',
+    links: [
+      { label: 'About', href: '/about' },
+      { label: 'Contact', href: '/contact' },
+      { label: 'Editorial policy', href: '/about#editorial-policy' },
+    ],
+  },
+  {
+    heading: 'Legal',
+    links: [
+      { label: 'Privacy', href: '/privacy' },
+      { label: 'Terms', href: '/terms' },
+      { label: 'Disclaimer', href: '/about#disclaimer' },
+    ],
+  },
+];
 
 export function Footer() {
-  const pathname = usePathname();
-  if (HIDE_ON_PATHS.includes(pathname)) return null;
-
   return (
-    <footer className="bg-card border-t py-6 mt-auto">
-      <div className="max-w-screen-xl mx-auto px-4">
-        
-        {/* Navigation Links */}
-        <div className="flex flex-wrap items-center justify-center gap-3 text-sm text-muted-foreground">
-          <Link href="/about" className="hover:text-primary transition-colors">About</Link>
-          <span className="text-border">|</span>
-          <Link href="/contact" className="hover:text-primary transition-colors">Contact</Link>
-          <span className="text-border">|</span>
-          <Link href="/terms" className="hover:text-primary transition-colors">Terms</Link>
-          <span className="text-border">|</span>
-          <Link href="/privacy" className="hover:text-primary transition-colors">Privacy</Link>
-          <span className="text-border">|</span>
-          <Link href="/faq" className="hover:text-primary transition-colors">FAQ</Link>
-          <span className="text-border">|</span>
-          <Link href="/blog" className="hover:text-primary transition-colors">Blog</Link>
-          <span className="text-border">|</span>
-          <Link href="/tools" className="hover:text-primary transition-colors">Tools</Link>
+    <footer className="border-t border-border bg-[hsl(var(--ink))] text-[hsl(var(--paper))]/90 mt-20">
+      <div className="max-w-6xl mx-auto px-4 py-14 grid grid-cols-2 md:grid-cols-5 gap-8">
+        <div className="col-span-2">
+          <p className="font-serif text-xl font-semibold text-[hsl(var(--paper))]">Edubase</p>
+          <p className="mt-3 text-sm text-[hsl(var(--paper))]/60 max-w-xs">
+            Country-specific education tools and a verified scholarship tracker.
+            Every figure sourced, every scholarship linked to its official page.
+          </p>
         </div>
-
-        {/* Copyright */}
-        <div className="text-center text-xs text-muted-foreground mt-4">
-          © {new Date().getFullYear()} Naira Autos. All rights reserved.
-        </div>
+        {columns.map((col) => (
+          <div key={col.heading}>
+            <p className="text-xs uppercase tracking-[0.14em] text-[hsl(var(--seal))] font-mono mb-3">
+              {col.heading}
+            </p>
+            <ul className="space-y-2">
+              {col.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-sm text-[hsl(var(--paper))]/70 hover:text-[hsl(var(--paper))] transition-colors">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="border-t border-white/10">
+        <p className="max-w-6xl mx-auto px-4 py-5 text-xs text-[hsl(var(--paper))]/50">
+          © {new Date().getFullYear()} Edubase. Educational information only — always confirm figures with the official source linked on each page.
+        </p>
       </div>
     </footer>
   );
