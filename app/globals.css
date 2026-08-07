@@ -72,6 +72,17 @@
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
+  /* Subtle paper texture used behind the hero and section dividers */
+  .bg-dot-grid {
+    background-image: radial-gradient(hsl(var(--ink) / 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .bg-hero-glow {
+    background:
+      radial-gradient(560px circle at 88% 8%, hsl(var(--seal) / 0.16), transparent 62%),
+      radial-gradient(480px circle at 4% 92%, hsl(var(--verified) / 0.10), transparent 60%);
+  }
+
   /* Result Slip signature component utilities */
   .slip-perforation {
     position: relative;
