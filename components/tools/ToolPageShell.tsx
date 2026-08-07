@@ -36,7 +36,7 @@ export function ToolPageShell({
       <nav className="text-xs text-muted-foreground mb-6 flex items-center gap-1.5 font-mono">
         <Link href="/tools" className="hover:text-[hsl(var(--verified))]">Tools</Link>
         <span>/</span>
-        <Link href={`/tools/country/${country.slug}`} className="hover:text-[hsl(var(--verified))]">
+        <Link href={`/tools?country=${country.slug}`} className="hover:text-[hsl(var(--verified))]">
           {country.flag} {country.name}
         </Link>
         <span>/</span>
