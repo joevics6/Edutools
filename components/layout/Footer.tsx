@@ -14,8 +14,8 @@ const columns = [
     heading: 'Scholarships',
     links: [
       { label: 'Browse scholarships', href: '/scholarships' },
-      { label: 'Fully funded', href: '/scholarships?funding=full' },
-      { label: 'Masters', href: '/scholarships?level=masters' },
+      { label: 'Fully funded', href: '/scholarships/browse?funding=full' },
+      { label: 'Masters', href: '/scholarships/browse?level=masters' },
     ],
   },
   {

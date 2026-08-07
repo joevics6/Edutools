@@ -44,14 +44,20 @@ function daysUntil(dateStr: string) {
 export function ScholarshipsBrowser({
   countries,
   scholarships,
+  initialCountry = 'all',
+  initialLevel = 'all',
+  initialFunding = 'all',
 }: {
   countries: CountryOption[];
   scholarships: ScholarshipRow[];
+  initialCountry?: string;
+  initialLevel?: string;
+  initialFunding?: string;
 }) {
   const [query, setQuery] = useState('');
-  const [country, setCountry] = useState('all');
-  const [level, setLevel] = useState('all');
-  const [funding, setFunding] = useState('all');
+  const [country, setCountry] = useState(initialCountry);
+  const [level, setLevel] = useState(initialLevel);
+  const [funding, setFunding] = useState(initialFunding);
 
   const filtered = useMemo(() => {
     return scholarships.filter((s) => {
