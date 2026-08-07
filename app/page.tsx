@@ -31,9 +31,9 @@ const CATEGORIES = [
 ];
 
 const TRUST = [
-  { icon: Globe2, label: '10 countries covered' },
   { icon: ShieldCheck, label: 'Every figure sourced' },
   { icon: RefreshCw, label: 'Scholarships verified weekly' },
+  { icon: Globe2, label: 'Built country by country' },
 ];
 
 export default function HomePage() {

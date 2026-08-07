@@ -107,3 +107,9 @@ create policy "public read categories" on categories for select using (true);
 create policy "public read published tools" on tools for select using (status = 'published');
 create policy "public read published scholarships" on scholarships for select using (status = 'published');
 create policy "public read published blog posts" on blog_posts for select using (status = 'published');
+
+insert into categories (slug, name, description, icon) values
+('scholarship-tools','Scholarship Tools','Eligibility matchers & deadline trackers','award'),
+('language-test-prep','Language & Test Prep','IELTS, TOEFL, SAT, GRE practice','languages'),
+('career-vocational','Career & Vocational','TVET placement & professional exams','briefcase'),
+('application-documents','Application & Documents','Essay tools & application trackers','file-text');
