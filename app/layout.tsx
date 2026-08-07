@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { BottomNav } from '@/components/layout/BottomNav';
 import { CookieBanner } from '@/components/CookieBanner';
 import { Toaster } from '@/components/ui/toaster';
 import { fraunces, inter, plexMono } from '@/lib/fonts';
@@ -70,11 +71,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             property + AdSense account IDs are issued (Phase 5). */}
       </head>
       <body>
-        <div className="min-h-screen flex flex-col">
+        <div className="min-h-screen flex flex-col pb-16 md:pb-0">
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
         </div>
+        <BottomNav />
         <Toaster />
         <CookieBanner />
       </body>

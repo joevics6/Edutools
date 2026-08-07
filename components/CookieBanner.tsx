@@ -106,7 +106,7 @@ export function CookieBanner() {
     <div
       role="dialog"
       aria-label="Cookie consent"
-      className="fixed left-0 right-0 bottom-0 safe-area-pb z-40 bg-[hsl(var(--ink))] border-t border-white/10 px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-3"
+      className="fixed left-0 right-0 bottom-16 md:bottom-0 safe-area-pb z-40 bg-[hsl(var(--ink))] border-t border-white/10 px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-3"
     >
       <p className="text-[11px] sm:text-xs text-[hsl(var(--paper))]/60 flex-1 truncate sm:whitespace-normal">
         We use cookies for analytics and ads.{' '}
