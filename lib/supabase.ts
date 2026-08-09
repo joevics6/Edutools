@@ -71,6 +71,8 @@ export type Scholarship = {
   is_closed: boolean;
   is_featured: boolean;
   board_priority: number | null;
+  requirements_short: string | null;
+  amount_short: string | null;
   status: 'draft' | 'published' | 'archived';
   countries?: Country;
 };

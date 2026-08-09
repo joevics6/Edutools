@@ -17,7 +17,7 @@ export default async function ScholarshipTrackerPage() {
     supabase.from('countries').select('slug, name, flag_emoji, is_live').order('sort_order'),
     supabase
       .from('scholarships')
-      .select('slug, title, level, funding_type, deadline, board_priority, countries(name, flag_emoji)')
+      .select('slug, title, level, requirements_short, amount_short, deadline, board_priority, countries(name, flag_emoji)')
       .eq('status', 'published')
       .eq('is_closed', false)
       .not('deadline', 'is', null)
@@ -26,7 +26,7 @@ export default async function ScholarshipTrackerPage() {
       .limit(8),
     supabase
       .from('scholarships')
-      .select('slug, title, summary, level, countries(name, flag_emoji)')
+      .select('slug, title, summary, requirements_short, amount_short, countries(name, flag_emoji)')
       .eq('status', 'published')
       .eq('is_featured', true)
       .order('board_priority', { ascending: true, nullsFirst: false })
@@ -86,6 +86,11 @@ export default async function ScholarshipTrackerPage() {
                 </p>
                 <p className="font-serif text-base font-semibold mt-1.5">{s.title}</p>
                 {s.summary && <p className="mt-1.5 text-xs text-muted-foreground line-clamp-2">{s.summary}</p>}
+                {(s.requirements_short || s.amount_short) && (
+                  <p className="mt-2 pt-2 border-t border-border font-mono text-[11px] text-[hsl(var(--verified))]">
+                    {[s.requirements_short, s.amount_short].filter(Boolean).join(' · ')}
+                  </p>
+                )}
               </Link>
             ))}
           </div>

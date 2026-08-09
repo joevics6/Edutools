@@ -164,6 +164,14 @@ alter table scholarships add column board_priority int;
 comment on column scholarships.is_featured is 'Shown in the Tracker''s spotlight rail, independent of funding_type';
 comment on column scholarships.board_priority is 'Optional manual sort override for the Tracker deadline board; falls back to deadline ascending when null';
 
+-- Glanceable fields for the Tracker board — deliberately short, distinct
+-- from the long-form *_md columns individual scholarship pages will use.
+alter table scholarships add column requirements_short text;
+alter table scholarships add column amount_short text;
+comment on column scholarships.requirements_short is 'Glanceable eligibility for the Tracker board, e.g. "BSc, Masters" or "Age 18-25, IELTS 6.5+" — a few words only, not eligibility_md';
+comment on column scholarships.amount_short is 'Glanceable funding amount for the Tracker board, e.g. "Full tuition + $15,000 stipend" or "$5,000" — a few words only, not benefits_md';
+comment on column scholarships.summary is 'Short one-line description used on the Tracker board and spotlight cards, not the full listing';
+
 -- Quiz custom UI provision: most quizzes use the generic player, some need
 -- a bespoke component keyed off custom_component_key, with config carrying
 -- whatever structured data that component needs.
