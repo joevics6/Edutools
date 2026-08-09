@@ -113,3 +113,47 @@ insert into categories (slug, name, description, icon) values
 ('language-test-prep','Language & Test Prep','IELTS, TOEFL, SAT, GRE practice','languages'),
 ('career-vocational','Career & Vocational','TVET placement & professional exams','briefcase'),
 ('application-documents','Application & Documents','Essay tools & application trackers','file-text');
+
+-- Quizzes: a distinct content type from tools/scholarships/guides.
+-- Same country + language pattern (real translated routes, no locale system).
+create table quiz_categories (
+  id uuid primary key default gen_random_uuid(),
+  slug text unique not null,
+  name text not null,
+  icon text
+);
+
+create table quizzes (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null,
+  title text not null,
+  description text,
+  country_id uuid references countries(id) on delete set null,
+  quiz_category_id uuid references quiz_categories(id) on delete set null,
+  language text not null default 'en',
+  translated_from uuid references quizzes(id) on delete set null,
+  questions jsonb not null default '[]'::jsonb,
+  status text not null default 'draft' check (status in ('draft','published','archived')),
+  author_name text,
+  play_count int not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (country_id, slug, language)
+);
+
+create index idx_quizzes_country on quizzes(country_id);
+create index idx_quizzes_category on quizzes(quiz_category_id);
+
+alter table quiz_categories enable row level security;
+alter table quizzes enable row level security;
+
+create policy "public read quiz categories" on quiz_categories for select using (true);
+create policy "public read published quizzes" on quizzes for select using (status = 'published');
+
+insert into quiz_categories (slug, name, icon) values
+('exam-prep','Education & Exam Prep','graduation-cap'),
+('general-knowledge','General Knowledge','brain'),
+('science-nature','Science & Nature','microscope'),
+('history-civics','History & Civics','landmark'),
+('geography','Geography','globe'),
+('current-affairs','Current Affairs','newspaper');

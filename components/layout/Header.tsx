@@ -19,6 +19,9 @@ export function Header() {
             <Link href="/tools" className="hover:text-[hsl(var(--verified))] transition-colors">
               Tools
             </Link>
+            <Link href="/quizzes" className="hover:text-[hsl(var(--verified))] transition-colors">
+              Quizzes
+            </Link>
             <Link href="/scholarships" className="hover:text-[hsl(var(--verified))] transition-colors">
               Scholarships
             </Link>

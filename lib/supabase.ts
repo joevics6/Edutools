@@ -88,3 +88,33 @@ export type BlogPost = {
   last_reviewed_at: string | null;
   countries?: Country;
 };
+
+export type QuizQuestion = {
+  question: string;
+  options: string[];
+  correct_index: number;
+  explanation?: string;
+};
+
+export type QuizCategory = {
+  id: string;
+  slug: string;
+  name: string;
+  icon: string | null;
+};
+
+export type Quiz = {
+  id: string;
+  slug: string;
+  title: string;
+  description: string | null;
+  country_id: string | null;
+  quiz_category_id: string | null;
+  language: string;
+  questions: QuizQuestion[];
+  status: 'draft' | 'published' | 'archived';
+  author_name: string | null;
+  play_count: number;
+  countries?: Country;
+  quiz_categories?: QuizCategory;
+};

@@ -11,6 +11,13 @@ const columns = [
     ],
   },
   {
+    heading: 'Quizzes',
+    links: [
+      { label: 'All quizzes', href: '/quizzes' },
+      { label: 'Exam prep quizzes', href: '/quizzes?category=exam-prep' },
+    ],
+  },
+  {
     heading: 'Scholarships',
     links: [
       { label: 'Browse scholarships', href: '/scholarships' },
@@ -39,7 +46,7 @@ const columns = [
 export function Footer() {
   return (
     <footer className="border-t border-border bg-[hsl(var(--ink))] text-[hsl(var(--paper))]/90 mt-20">
-      <div className="max-w-6xl mx-auto px-4 py-14 grid grid-cols-2 md:grid-cols-5 gap-8">
+      <div className="max-w-6xl mx-auto px-4 py-14 grid grid-cols-2 md:grid-cols-7 gap-8">
         <div className="col-span-2">
           <p className="font-serif text-xl font-semibold text-[hsl(var(--paper))]">Edubase</p>
           <p className="mt-3 text-sm text-[hsl(var(--paper))]/60 max-w-xs">
