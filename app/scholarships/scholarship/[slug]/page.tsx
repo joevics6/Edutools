@@ -163,9 +163,13 @@ export default async function ScholarshipPage({ params }: { params: { slug: stri
                 href={s.official_apply_url}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="flex items-center justify-center gap-2 w-full rounded-sm bg-[hsl(var(--ink))] text-[hsl(var(--paper))] py-3 text-sm font-semibold hover:opacity-90 transition-opacity"
+                className={`flex items-center justify-center gap-2 w-full rounded-sm py-3 text-sm font-semibold transition-opacity hover:opacity-90 ${
+                  s.is_closed
+                    ? 'border border-border text-muted-foreground'
+                    : 'bg-[hsl(var(--ink))] text-[hsl(var(--paper))]'
+                }`}
               >
-                Apply on official site <ExternalLink className="h-3.5 w-3.5" />
+                {s.is_closed ? 'View official page' : 'Apply on official site'} <ExternalLink className="h-3.5 w-3.5" />
               </a>
             )}
 
