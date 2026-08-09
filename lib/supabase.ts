@@ -69,6 +69,8 @@ export type Scholarship = {
   official_apply_url: string | null;
   deadline: string | null;
   is_closed: boolean;
+  is_featured: boolean;
+  board_priority: number | null;
   status: 'draft' | 'published' | 'archived';
   countries?: Country;
 };
@@ -112,6 +114,9 @@ export type Quiz = {
   quiz_category_id: string | null;
   language: string;
   questions: QuizQuestion[];
+  quiz_type: 'standard' | 'custom';
+  custom_component_key: string | null;
+  config: Record<string, unknown>;
   status: 'draft' | 'published' | 'archived';
   author_name: string | null;
   play_count: number;

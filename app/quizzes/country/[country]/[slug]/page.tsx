@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { supabase } from '@/lib/supabase';
 import { QuizPlayer } from '@/components/quizzes/QuizPlayer';
+import { CUSTOM_QUIZ_COMPONENTS } from '@/components/quizzes/customRegistry';
+import type { Quiz } from '@/lib/supabase';
 
 export const revalidate = 3600;
 
@@ -53,8 +55,32 @@ export default async function QuizPage({ params }: { params: { country: string; 
       {quiz.description && <p className="mt-3 text-muted-foreground">{quiz.description}</p>}
 
       <div className="mt-8">
-        <QuizPlayer questions={questions} />
+        {quiz.quiz_type === 'custom' ? (
+          <CustomQuizSlot quiz={quiz as unknown as Quiz} />
+        ) : (
+          <QuizPlayer questions={questions} />
+        )}
       </div>
     </div>
   );
+}
+
+function CustomQuizSlot({ quiz }: { quiz: Quiz }) {
+  const Component = quiz.custom_component_key
+    ? CUSTOM_QUIZ_COMPONENTS[quiz.custom_component_key]
+    : undefined;
+
+  if (!Component) {
+    // Falls back gracefully rather than 404ing if a custom quiz is marked
+    // but its component hasn't been built/registered yet.
+    return (
+      <div className="rounded-sm border border-dashed border-border p-8 text-center">
+        <p className="text-sm text-muted-foreground">
+          This quiz uses a custom format that&rsquo;s still being built — check back soon.
+        </p>
+      </div>
+    );
+  }
+
+  return <Component quiz={quiz} />;
 }

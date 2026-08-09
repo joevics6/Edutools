@@ -13,21 +13,23 @@ export const metadata: Metadata = {
 export const revalidate = 1800;
 
 export default async function ScholarshipTrackerPage() {
-  const [{ data: countries }, { data: closingSoon }, { data: fullyFunded }] = await Promise.all([
+  const [{ data: countries }, { data: closingSoon }, { data: featured }] = await Promise.all([
     supabase.from('countries').select('slug, name, flag_emoji, is_live').order('sort_order'),
     supabase
       .from('scholarships')
-      .select('slug, title, level, funding_type, deadline, countries(name, flag_emoji)')
+      .select('slug, title, level, funding_type, deadline, board_priority, countries(name, flag_emoji)')
       .eq('status', 'published')
       .eq('is_closed', false)
       .not('deadline', 'is', null)
+      .order('board_priority', { ascending: true, nullsFirst: false })
       .order('deadline', { ascending: true })
       .limit(8),
     supabase
       .from('scholarships')
       .select('slug, title, summary, level, countries(name, flag_emoji)')
       .eq('status', 'published')
-      .eq('funding_type', 'full')
+      .eq('is_featured', true)
+      .order('board_priority', { ascending: true, nullsFirst: false })
       .limit(6),
   ]);
 
@@ -59,21 +61,21 @@ export default async function ScholarshipTrackerPage() {
         <DeadlineBoard scholarships={(closingSoon ?? []) as any} />
       </section>
 
-      {/* Fully funded spotlight */}
+      {/* Editorial spotlight — curated via is_featured, independent of funding type */}
       <section className="mt-14">
         <div className="flex items-center gap-2 mb-4">
           <BadgeCheck className="h-4.5 w-4.5 text-[hsl(var(--seal))]" strokeWidth={1.75} />
-          <h2 className="font-serif text-xl font-semibold">Fully funded spotlight</h2>
+          <h2 className="font-serif text-xl font-semibold">Spotlight</h2>
         </div>
-        {(fullyFunded ?? []).length === 0 ? (
+        {(featured ?? []).length === 0 ? (
           <div className="rounded-sm border border-dashed border-border p-10 text-center">
             <p className="text-sm text-muted-foreground">
-              Fully funded listings are being verified — check back soon.
+              Featured listings are being verified — check back soon.
             </p>
           </div>
         ) : (
           <div className="flex gap-4 overflow-x-auto hide-scrollbar pb-2">
-            {(fullyFunded ?? []).map((s: any) => (
+            {(featured ?? []).map((s: any) => (
               <Link
                 key={s.slug}
                 href={`/scholarships/scholarship/${s.slug}`}

@@ -157,3 +157,19 @@ insert into quiz_categories (slug, name, icon) values
 ('history-civics','History & Civics','landmark'),
 ('geography','Geography','globe'),
 ('current-affairs','Current Affairs','newspaper');
+
+-- Scholarship tracker display control, no new table needed
+alter table scholarships add column is_featured boolean not null default false;
+alter table scholarships add column board_priority int;
+comment on column scholarships.is_featured is 'Shown in the Tracker''s spotlight rail, independent of funding_type';
+comment on column scholarships.board_priority is 'Optional manual sort override for the Tracker deadline board; falls back to deadline ascending when null';
+
+-- Quiz custom UI provision: most quizzes use the generic player, some need
+-- a bespoke component keyed off custom_component_key, with config carrying
+-- whatever structured data that component needs.
+alter table quizzes add column quiz_type text not null default 'standard' check (quiz_type in ('standard','custom'));
+alter table quizzes add column custom_component_key text;
+alter table quizzes add column config jsonb not null default '{}'::jsonb;
+comment on column quizzes.quiz_type is 'standard = generic QuizPlayer using questions[]; custom = rendered by the component registered under custom_component_key';
+comment on column quizzes.custom_component_key is 'Key into the custom quiz component registry, used when quiz_type = custom';
+comment on column quizzes.config is 'Arbitrary structured data a custom quiz component needs (scoring rules, assets, layout) beyond questions[]';
