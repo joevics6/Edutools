@@ -2,11 +2,10 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Calculator, Brain, Award, BookOpen } from 'lucide-react';
+import { Home, Brain, Award, BookOpen } from 'lucide-react';
 
 const TABS = [
   { href: '/', label: 'Home', icon: Home, match: (p: string) => p === '/' },
-  { href: '/tools', label: 'Tools', icon: Calculator, match: (p: string) => p.startsWith('/tools') },
   { href: '/quizzes', label: 'Quizzes', icon: Brain, match: (p: string) => p.startsWith('/quizzes') },
   { href: '/scholarships', label: 'Scholarships', icon: Award, match: (p: string) => p.startsWith('/scholarships') },
   { href: '/blog', label: 'Guides', icon: BookOpen, match: (p: string) => p.startsWith('/blog') },
@@ -20,7 +19,7 @@ export function BottomNav() {
       aria-label="Primary"
       className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-[hsl(var(--paper))]/95 backdrop-blur border-t border-border safe-area-pb"
     >
-      <div className="grid grid-cols-5">
+      <div className="grid grid-cols-4">
         {TABS.map((tab) => {
           const active = tab.match(pathname);
           return (

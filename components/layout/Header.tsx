@@ -16,9 +16,6 @@ export function Header() {
           </Link>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
-            <Link href="/tools" className="hover:text-[hsl(var(--verified))] transition-colors">
-              Tools
-            </Link>
             <Link href="/quizzes" className="hover:text-[hsl(var(--verified))] transition-colors">
               Quizzes
             </Link>
@@ -31,7 +28,7 @@ export function Header() {
           </nav>
 
           <Link
-            href="/tools"
+            href="/scholarships/browse"
             aria-label="Search Edubase"
             className="flex items-center justify-center h-9 w-9 rounded-full border border-border hover:border-[hsl(var(--verified))] hover:text-[hsl(var(--verified))] transition-colors"
           >
